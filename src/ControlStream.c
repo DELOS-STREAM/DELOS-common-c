@@ -1,4 +1,5 @@
 #include "Limelight-internal.h"
+#include "ControllerHaptics.h"
 
 // This is a private header, but it just contains some time macros
 #include <enet/time.h>
@@ -1530,8 +1531,20 @@ static void controlReceiveThreadFunc(void* context) {
                 PltUnlockMutex(&hdrMutex);
             }
 
+            // Vibepollo waveform haptics: handed straight to the client on this thread (the callback copies and does
+            // not block); queued like the other callbacks it would wait behind them and lose its 5 ms pacing
+            if (ctlHdr->type == ML_HAPTICS_PACKET_TYPE) {
+                const uint8_t* payload = (const uint8_t*)(ctlHdr + 1);
+                if (packetLength >= (int)sizeof(*ctlHdr) &&
+                    MlHapticsValidate(payload, packetLength - sizeof(*ctlHdr)) &&
+                    ListenerCallbacks.controllerHaptics) {
+                    ListenerCallbacks.controllerHaptics(MlHapticsRead16(payload + 2),
+                        MlHapticsRead32(payload + 4), payload + ML_HAPTICS_HEADER_SIZE,
+                        MlHapticsRead16(payload + 8));
+                }
+            }
             // Process client callbacks in a separate thread
-            if (needsAsyncCallback(ctlHdr->type)) {
+            else if (needsAsyncCallback(ctlHdr->type)) {
                 queueAsyncCallback(ctlHdr, packetLength);
             }
             else if (ctlHdr->type == packetTypes[IDX_TERMINATION]) {
