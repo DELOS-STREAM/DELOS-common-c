@@ -5,7 +5,7 @@
   <img src="https://raw.githubusercontent.com/DELOS-STREAM/DELOS-android/main/docs/readme/logo-light.png" alt="DELOS" width="320">
 </picture>
 
-**Delos-common-c: the streaming core of DELOS**
+**DELOS-common-c: the streaming core of DELOS**
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-fbbd44?labelColor=151b2b)](LICENSE.txt)
 [![Discord](https://img.shields.io/badge/Discord-join-5865f2?logo=discord&logoColor=white&labelColor=151b2b)](https://discord.gg/XabhKyw4w6)
@@ -52,7 +52,7 @@ git merge upstream/master                                                       
 
 ## 🛠️ Note to developers
 
-Delos-common-c requires the _specific_ version of ENet bundled as a submodule (`enet`, from
+DELOS-common-c requires the _specific_ version of ENet bundled as a submodule (`enet`, from
 [cgutman/enet](https://github.com/cgutman/enet)). It has changes for IPv6 compatibility and retransmission reliability,
 among others, that break the API/ABI, so other versions of the ENet library do not work with it. Clone with
 `--recursive` or run `git submodule update --init --recursive`.
