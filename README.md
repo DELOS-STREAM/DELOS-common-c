@@ -61,4 +61,4 @@ among others, that break the API/ABI, so other versions of the ENet library do n
 
 GPL-3.0, like moonlight-common-c ([LICENSE.txt](LICENSE.txt)). Built on the work of the
 [Moonlight](https://github.com/moonlight-stream) developers and [ClassicOldSong](https://github.com/ClassicOldSong);
-DELOS is made by [@Meitoncz](https://github.com/Meitoncz).
+DELOS is made by the DELOS team, led by [@Meitoncz](https://github.com/Meitoncz).
